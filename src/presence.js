@@ -2,9 +2,11 @@
 
 const { Client } = require('@xhayper/discord-rpc');
 const logger = require('./logger');
-const { parseMedia } = require('./parser');
+const { parseMedia, detectMediaKind } = require('./parser');
+const { readAudioTags } = require('./audioTags');
 const { checkPrivacy } = require('./privacy');
-const { lookupArtwork } = require('./artwork');
+const { lookupArtwork, normalizeTitle } = require('./artwork');
+const path = require('node:path');
 
 const ACTIVITY_TYPE = {
   PLAYING: 0,
@@ -269,21 +271,50 @@ class PresenceManager {
       this.pauseStartedAt = null;
     }
 
-    // 4. Parse media title & fetch cover art (cached)
-    const media = parseMedia(mpcStatus.filename, cfg.parsing);
+    // 4. Parse media title (with folder context + optional embedded audio tags) & fetch cover art (cached)
+    const ext = path.extname(mpcStatus.filename || '');
+    const audioTags =
+      detectMediaKind(ext) === 'audio' && cfg.parsing.readAudioTags !== false
+        ? readAudioTags(mpcStatus.filepath)
+        : null;
+
+    const media = parseMedia(mpcStatus.filename, cfg.parsing, {
+      filedir: mpcStatus.filedir,
+      filepath: mpcStatus.filepath,
+      audioTags
+    });
     const artwork = await lookupArtwork(media, cfg.artwork);
 
-    // Enrich TV episode subtitle if TVMaze found an episode name not in the filename
+    // Enrich title & subtitle cleanly without overwriting with a different remix title
     let detailsText = media.displayTitle || mpcStatus.filename || 'Watching Media';
     let subtitleText = media.displaySubtitle;
 
     if (artwork?.canonicalTitle && media.mediaType === 'anime' && !media.episodeTitle) {
       detailsText = artwork.canonicalTitle;
+    } else if (
+      artwork?.canonicalTitle &&
+      media.mediaType === 'music' &&
+      normalizeTitle(artwork.canonicalTitle) === normalizeTitle(media.title)
+    ) {
+      // Exact same words (only improves apostrophes/capitalization, e.g. "Outlaw's Lullaby")
+      detailsText = cfg.parsing.ignoreFiletype ? artwork.canonicalTitle : `${artwork.canonicalTitle}${ext}`;
     }
+
     if (artwork?.episodeTitle && media.season && media.episode && !media.episodeTitle) {
       const s = String(media.season).padStart(2, '0');
       const e = String(media.episode).padStart(2, '0');
       subtitleText = `S${s}E${e} • ${artwork.episodeTitle}`;
+    } else if (
+      media.mediaType === 'music' &&
+      !media.artist &&
+      artwork?.artistName &&
+      !/^various artists$/i.test(artwork.artistName) &&
+      media.album
+    ) {
+      // e.g. "SEGA • Yakuza" when track is inside Yakuza\ and matched SEGA OST
+      if (artwork.artistName.toLowerCase() !== media.album.toLowerCase()) {
+        subtitleText = `${artwork.artistName} • ${media.album}`;
+      }
     }
 
     // Construct state line

@@ -30,7 +30,10 @@ const DEFAULT_CONFIG = {
     ignoreBrackets: true,
     ignoreFiletype: true,
     replaceUnderscore: true,
-    replaceDots: true
+    replaceDots: true,
+    useFolderContext: true,
+    readAudioTags: true,
+    ignoredContextFolders: []
   },
   artwork: {
     enabled: true,
@@ -93,6 +96,7 @@ function validateAndNormalize(cfg) {
   if (!Array.isArray(cfg.privacy.ignoredFolders)) cfg.privacy.ignoredFolders = [];
   if (!Array.isArray(cfg.privacy.ignoredKeywords)) cfg.privacy.ignoredKeywords = [];
   if (!Array.isArray(cfg.privacy.ignoredExtensions)) cfg.privacy.ignoredExtensions = [];
+  if (!Array.isArray(cfg.parsing.ignoredContextFolders)) cfg.parsing.ignoredContextFolders = [];
 
   return cfg;
 }

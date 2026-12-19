@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { parseVariablesHtml, decodeHtmlEntities } = require('../src/mpc');
-const { parseMedia } = require('../src/parser');
+const { parseMedia, fixBrokenContractions, extractFolderContext } = require('../src/parser');
 const { checkPrivacy } = require('../src/privacy');
 const { titleSimilarity, lookupArtwork, clearArtworkCache } = require('../src/artwork');
 const { PresenceManager, ACTIVITY_TYPE } = require('../src/presence');
@@ -236,4 +236,46 @@ test('artwork.js similarity scoring prevents false positives and resolves live a
   const musicMedia = parseMedia('03 - Queen - Bohemian Rhapsody.flac');
   const musicArt = await lookupArtwork(musicMedia, { enabled: true, cacheTtlDays: 7, tmdbApiKey: '' });
   assert.ok(musicArt && musicArt.imageUrl.startsWith('https://'), 'Should resolve iTunes album art for Queen - Bohemian Rhapsody');
+
+  // Folder-aware Yakuza music matching
+  const yakuzaTrack = parseMedia(
+    'Outlaw s lullaby.mp3',
+    {},
+    { filedir: 'C:\\Users\\User\\Desktop\\Muzyczka do organizacji\\Yakuza' }
+  );
+  assert.equal(yakuzaTrack.title, "Outlaw's lullaby");
+  assert.deepEqual(yakuzaTrack.folderHints, ['Yakuza']);
+  const yakuzaArt = await lookupArtwork(yakuzaTrack, { enabled: true, cacheTtlDays: 7, tmdbApiKey: '' });
+  assert.ok(yakuzaArt && yakuzaArt.imageUrl.startsWith('https://'), 'Should resolve Yakuza OST cover art for Outlaw s lullaby');
+  assert.match(`${yakuzaArt.albumName} ${yakuzaArt.artistName}`, /yakuza|sega/i, 'Matched artwork should be Yakuza/SEGA OST, not unrelated country track');
+
+  // Generic 1-word track inside Yakuza folder falls back to Yakuza OST album cover
+  const yakuzaHeat = parseMedia('03 Heat.mp3', {}, { filedir: 'D:\\Music\\Yakuza\\CD1' });
+  assert.equal(yakuzaHeat.title, 'Heat');
+  assert.deepEqual(yakuzaHeat.folderHints, ['Yakuza']);
+  const heatArt = await lookupArtwork(yakuzaHeat, { enabled: true, cacheTtlDays: 7, tmdbApiKey: '' });
+  assert.ok(heatArt && heatArt.imageUrl.startsWith('https://'), 'Should resolve Yakuza album cover fallback for 03 Heat');
+  assert.match(`${heatArt.albumName} ${heatArt.artistName}`, /yakuza/i, 'Fallback cover should match Yakuza folder');
+});
+
+test('parser.js repairs broken apostrophes/contractions and extracts meaningful folder context', () => {
+  assert.equal(fixBrokenContractions('Outlaw s lullaby'), "Outlaw's lullaby");
+  assert.equal(fixBrokenContractions('Don t Stop Me Now'), "Don't Stop Me Now");
+  assert.equal(fixBrokenContractions('It s Going Down Now'), "It's Going Down Now");
+  assert.equal(fixBrokenContractions('I m Still Standing'), "I'm Still Standing");
+  assert.equal(fixBrokenContractions('Rank S'), 'Rank S');
+  assert.equal(fixBrokenContractions('Persona 5 S'), 'Persona 5 S');
+
+  assert.deepEqual(
+    extractFolderContext('C:\\Users\\User\\Desktop\\Muzyczka do organizacji\\Yakuza'),
+    ['Yakuza']
+  );
+  assert.deepEqual(
+    extractFolderContext('D:\\Music\\Yakuza\\CD1'),
+    ['Yakuza']
+  );
+  assert.deepEqual(
+    extractFolderContext('D:\\Music\\Pink Floyd\\The Dark Side of the Moon [FLAC]'),
+    ['The Dark Side of the Moon', 'Pink Floyd']
+  );
 });

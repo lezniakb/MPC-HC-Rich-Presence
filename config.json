@@ -21,7 +21,10 @@
     "ignoreBrackets": true,
     "ignoreFiletype": true,
     "replaceUnderscore": true,
-    "replaceDots": true
+    "replaceDots": true,
+    "useFolderContext": true,
+    "readAudioTags": true,
+    "ignoredContextFolders": []
   },
   "artwork": {
     "enabled": true,

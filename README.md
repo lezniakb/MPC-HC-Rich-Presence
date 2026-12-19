@@ -80,14 +80,17 @@ Right-click the System Tray icon → **Edit Config...**, save your changes, then
 - `pauseGraceSeconds` (default `0`): Optional delay before clearing status on pause (e.g., `5` seconds).
 
 ### `parsing`
-- `smartCleaning` (default `true`): Extracts Movie/TV/Anime/Music metadata and strips codec/release tags.
+- `smartCleaning` (default `true`): Extracts Movie/TV/Anime/Music metadata, strips codec/release tags, and repairs broken apostrophes/contractions (e.g. `Outlaw s lullaby` → `Outlaw's lullaby`).
 - `ignoreBrackets` (default `true`): Removes `[...]` tags.
 - `ignoreFiletype` (default `true`): Hides file extensions (`.mkv`, `.mp4`, `.flac`, etc.).
 - `replaceUnderscore` (default `true`): Replaces `_` with spaces.
 - `replaceDots` (default `true`): Replaces `.` with spaces.
+- `useFolderContext` (default `true`): Uses meaningful parent folder names (e.g. `Yakuza\`) to improve music cover art matching and Discord subtitle display, while ignoring generic folders like `Music`, `Downloads`, or `CD1`.
+- `readAudioTags` (default `true`): Reads embedded ID3v2 / FLAC Vorbis title, artist, and album tags when available.
+- `ignoredContextFolders` (default `[]`): Extra folder names you don't want used as music context.
 
 ### `artwork`
-- `enabled` (default `true`): Fetches cover art via IMDb, TVMaze, AniList, and iTunes (no API key required).
+- `enabled` (default `true`): Fetches cover art via IMDb, TVMaze, AniList, iTunes, and Deezer (no API key required).
 - `cacheTtlDays` (default `7`): Days to cache artwork lookups in `cache/artwork.json`.
 - `tmdbApiKey` (default `""`): Optional free [TMDB](https://www.themoviedb.org/settings/api) API key for enhanced movie/TV matching.
 
