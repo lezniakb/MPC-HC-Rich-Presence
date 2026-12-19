@@ -1,0 +1,23 @@
+{
+  "name": "mpc-discordrpc",
+  "version": "2.0.0",
+  "description": "Modern Discord Rich Presence for MPC-HC and MPC-BE with System Tray, Watching/Listening progress bars, cover art lookup, and privacy filters.",
+  "main": "src/index.js",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "https://github.com/lezniakb/MPC-HC-Rich-Presence.git",
+  "bugs": "https://github.com/lezniakb/MPC-HC-Rich-Presence/issues",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:console": "node src/index.js --console",
+    "test": "node --test tests/*.test.js",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "update-deps": "npm update --no-audit --no-fund"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1"
+  }
+}

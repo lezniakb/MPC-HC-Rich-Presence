@@ -1,0 +1,45 @@
+{
+  "mpc": {
+    "host": "127.0.0.1",
+    "port": 13579,
+    "pollIntervalMs": 2000,
+    "requestTimeoutMs": 2500
+  },
+  "discord": {
+    "clientId": "1461687438417072159",
+    "reconnectIntervalMs": 10000,
+    "activityMode": "auto",
+    "statusDisplay": "details",
+    "showProgressBar": true,
+    "showRemainingTime": false,
+    "clearOnIdle": true,
+    "clearOnPause": true,
+    "pauseGraceSeconds": 0
+  },
+  "parsing": {
+    "smartCleaning": true,
+    "ignoreBrackets": true,
+    "ignoreFiletype": true,
+    "replaceUnderscore": true,
+    "replaceDots": true
+  },
+  "artwork": {
+    "enabled": true,
+    "cacheTtlDays": 7,
+    "tmdbApiKey": ""
+  },
+  "privacy": {
+    "enabled": true,
+    "ignoredFolders": [],
+    "ignoredKeywords": [],
+    "ignoredExtensions": []
+  },
+  "tray": {
+    "enabled": true,
+    "showStartupNotification": true
+  },
+  "updates": {
+    "autoUpdate": true,
+    "intervalHours": 24
+  }
+}

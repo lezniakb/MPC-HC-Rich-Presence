@@ -1,0 +1,38 @@
+MPC-HC Discord RPC 2.0 — Free to Use, No Modifications License
+
+Copyright (c) 2026 Bartosz Łężniak (lezniakb)
+All rights reserved.
+
+1. GRANT OF USE LICENSE
+Permission is hereby granted, free of charge, to any person obtaining an
+unmodified copy of this software and associated documentation files (the
+"Software") to download, install, execute, and use the Software for personal
+or non-commercial and commercial end-user playback purposes, and to share
+exact, unmodified copies of the Software provided that this license notice
+is included in full with every copy.
+
+2. NO MODIFICATIONS OR DERIVATIVE WORKS
+You may NOT, without prior written permission from the copyright holder:
+  (a) modify, edit, alter, patch, adapt, translate, or create derivative
+      works based on the Software or any part of its source code or assets;
+  (b) redistribute, publish, or make available any modified version of the
+      Software;
+  (c) remove, obscure, or alter any copyright, attribution, or license
+      notices contained in the Software.
+
+Note: Editing user configuration files (such as `config.json`) strictly for
+configuring your own local installation of the Software is permitted and is
+not considered a modification of the Software.
+
+3. RESERVATION OF RIGHTS
+All rights not expressly granted under this License are reserved by the
+copyright holder.
+
+4. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
